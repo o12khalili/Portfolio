@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omar Adel – Creative Video Portfolio</title>
+  <meta name="description"
+    content="Omar Adel, video editor in Cairo, Egypt. Storytelling, color grading and motion graphics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Noto+Sans+Arabic:wght@500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000;
+      --cream: #e4e1cd;
+      --mute: #a7a596;
+      --card: #121212;
+      --pill: #1d1d1d;
+      --line: #262626;
+      --blue: #7b87a1;
+      --sans: "Inter Tight", "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif
+    }
+
+    @font-face {
+      font-family: 'Orbitron';
+      src: url('./Orbitron-VariableFont_wght.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+
+    em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400
+    }
+
+    nav {
+      height: 62px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(22px, 3.4vw, 44px);
+      font-family: 'Orbitron';
+      font-size: 25px;
+      padding: 20px 0 0;
+    }
+
+    nav a {
+      opacity: .9
+    }
+
+    nav a:hover {
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 4px
+    }
+
+    /* hero */
+    .hero {
+      position: relative;
+      margin: 0 6px;
+      height: calc(100vh - 80px);
+      min-height: 520px;
+      border-radius: 2px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #123556 0%, #2c5a80 34%, #c99a63 70%, #3a3a22 88%, #10120a 100%)
+    }
+
+    .hero video,
+    .hero .grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .grain {
+      opacity: .22;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 55%;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .55))
+    }
+
+    .hero-in {
+      position: absolute;
+      z-index: 2;
+      inset: auto 0 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 2rem 4rem;
+      gap: 24px
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-bottom: 6px
+    }
+
+    h1 {
+      font-size: clamp(4.2rem, 17vw, 15.5rem);
+      line-height: .82;
+      font-weight: 500;
+      letter-spacing: -.065em;
+      white-space: nowrap
+    }
+
+    h1 sup {
+      font-size: .2em;
+      vertical-align: top;
+      position: relative;
+      top: .35em;
+      margin-left: .04em;
+      letter-spacing: 0
+    }
+
+    .side {
+      flex: 0 0 auto;
+      margin-right: clamp(0px, 18vw, 380px);
+      padding-bottom: 1rem
+    }
+
+    .side p {
+      font-size: 13px;
+      color: var(--mute);
+      margin-bottom: 10px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--cream);
+      color: #000;
+      border-radius: 99px;
+      padding: 6px 6px 6px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .btn i {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #000;
+      color: var(--cream);
+      font-style: normal;
+      font-size: 15px
+    }
+
+    /* about */
+    .about {
+      max-width: 70rem;
+      margin: 80px auto;
+      padding: 21px 70px;
+      background: var(--card);
+      border-radius: 36px;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.05
+    }
+
+    .about h2 em {
+      font-size: 1.1em;
+      letter-spacing: -.02em
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 20px 0 26px
+    }
+
+    .chips span,
+    .langs span {
+      border: 1px solid #3a3a3a;
+      border-radius: 99px;
+      padding: 6px 15px;
+      font-size: 12px;
+      color: var(--mute)
+    }
+
+    .about p {
+      max-width: 62ch;
+      margin: 0 auto;
+      font-size: 20px;
+      line-height: 1.8;
+      color: var(--mute)
+    }
+
+    .roles {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 28px 0 20px
+    }
+
+    .roles div {
+      border: 1px solid #2c2c2c;
+      border-radius: 18px;
+      padding: 17px 10px;
+      font-size: 11.5px;
+      text-align: center;
+      color: var(--mute)
+    }
+
+    .langs {
+      display: flex;
+      gap: 8px;
+      justify-content: center
+    }
+
+    .langs span {
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px
+    }
+
+    /* work */
+    .work {
+      margin-top: 90px;
+      padding: 70px 20px 70px;
+      background-color: #0b0b0b
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto
+    }
+
+    .work h2 {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -.03em;
+      margin-bottom: 24px
+    }
+
+    .feature {
+      position: relative;
+      aspect-ratio: 2.3/1;
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 20%, #f2d08a, #b87a45 45%, #3a2a20);
+      margin-bottom: 76px
+    }
+
+    .feature video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .feature::after,
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 55%, rgba(0, 0, 0, .75))
+    }
+
+    .feature div {
+      position: absolute;
+      z-index: 2;
+      left: 25px;
+      bottom: 22px
+    }
+
+    .feature b {
+      font-size: 20px;
+      letter-spacing: -.02em
+    }
+
+    .feature small {
+      display: block;
+      color: var(--mute);
+      font-size: 12px;
+      margin-top: 2px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 14px
+    }
+
+    .item {
+      display: block
+    }
+
+    .card {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 0;
+      border-radius: 22px;
+      background: #161616
+    }
+
+    .item span {
+      display: block;
+      margin: 10px 6px 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.82);
+      transition: transform .5s, filter .3s
+    }
+
+    .card:hover img {
+      transform: scale(1.04);
+      filter: brightness(1)
+    }
+
+    .card span {
+      position: absolute;
+      z-index: 2;
+      left: 18px;
+      right: 46px;
+      bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-shadow: 0 1px 6px #000
+    }
+
+    .card u {
+      position: absolute;
+      z-index: 2;
+      right: 16px;
+      bottom: 14px;
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--mute)
+    }
+
+    /* footer */
+    .tk {
+      max-width: 1150px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+      padding: 30px 0 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .cap {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: .3em;
+      text-transform: uppercase
+    }
+
+    .tk p {
+      font-size: 15px;
+      color: var(--blue);
+      margin-top: 8px
+    }
+
+    .tools {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-start
+    }
+
+    .tools a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--pill);
+      border-radius: 99px;
+      padding: 6px 14px 6px 8px;
+      font-size: 12px
+    }
+
+    .ic {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 700 11px var(--sans);
+      background: #0a0a5a;
+      color: #9a9aff
+    }
+
+    .ic.dr {
+      background: conic-gradient(#e84a5f, #f7b733, #4cc9f0, #7b5cf0, #e84a5f)
+    }
+
+    .loc {
+      max-width: 1150px;
+      margin: 34px auto 0;
+      font-size: 18px;
+      color: var(--blue);
+      padding-bottom: 26px;
+    }
+    .loc2 {
+      max-width: 1150px;
+      margin: 0 auto 0;
+      font-size: 18x;
+      color: var(--blue);
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .conn {
+      max-width: 1150px;
+      margin: 22px auto 0;
+      font-size: 12px;
+      color: var(--mute);
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .cta {
+      max-width: 1036px;
+      margin: 90px auto 70px;
+      padding: 70px 20px 76px;
+      background: var(--card);
+      border-radius: 44px;
+      text-align: center
+    }
+
+    .cta h2 {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -.045em;
+      margin: 22px 0 30px;
+      line-height: 1.05
+    }
+
+    .cta h2 em {
+      font-size: 1.1em;
+      letter-spacing: -.02em
+    }
+
+    .cta {
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    @media (max-width:900px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .roles {
+        grid-template-columns: 1fr
+      }
+
+      .hero-in {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .side {
+        margin: 0 0 4px;
+        order: -1
+      }
+
+      .about,
+      .cta {
+        margin-left: 12px;
+        margin-right: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#tools">Tools</a><a
+      href="#contact">Contact</a></nav>
+
+  <header class="hero">
+    <!-- Put your own hero loop next to this file as hero.mp4 -->
+    <video src="hero.mp4" autoplay muted loop playsinline onerror="this.remove()"></video>
+    <div class="grain"></div>
+    <div class="hero-in">
+      <div style="display: flex; align-items: baseline; gap: 15px;">
+        <h1 style="font-size: 100px;">Omar Adel</h1><h2>Video Editor</h2>
+      </div>
+      <!-- <div class="side">
+        <a class="btn" href="#contact">Contact <i>→</i></a>
+      </div> -->
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <div class="chips"><span>Video Editor</span><span>Storytelling</span><span>Color grading &amp; correction</span><span>Motion
+        graphics</span></div>
+    <p>I started out cutting gameplay highlights and team content in esports, and I’ve since grown into storytelling
+      across formats: brand showreels, interviews, short documentaries, shows and live broadcast pieces. What I care
+      about most is rhythm: knowing when to hold a shot, when to cut, and when to let the sound carry the moment. I take
+      a project from raw footage to final delivery, using Premiere Pro, DaVinci Resolve and After Effects, and I work in
+      both Arabic and English.</p>
+    <div class="roles">
+      <div>3BL Esports · Jan 2023 - Jan 2024</div>
+      <div>Twisted Minds · Feb 2024 - Jun 2024</div>
+      <div>Gamers Lounge · Jul 2024 - Jan 2026</div>
+      <div>Arcade Films · Feb 2026 - Present</div>
+    </div>
+    <div class="langs"><span>Arabic</span><span>English</span></div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <footer id="tools">
+    <div class="tk">
+      <div>
+        <div class="cap">Toolkit</div>
+        <p style="color:var(--mute)">The tools behind the work, shown only when they exist in the creator profile.</p>
+      </div>
+      <div class="tools">
+        <a href="https://www.adobe.com/products/premiere.html"><span class="ic">Pr</span>Premiere Pro</a>
+        <a href="https://www.adobe.com/products/aftereffects.html"><span class="ic">Ae</span>After Effects</a>
+        <a href="https://www.blackmagicdesign.com/products/davinciresolve"><span class="ic dr"></span>DaVinci
+          Resolve</a>
+      </div>
+    </div>
+    <div class="loc">⌖ &nbsp;Cairo, Egypt</div>
+    <div class="loc2">&nbsp;Available remotely worldwide</div>
+    <div class="conn">
+      <span class="cap" style=" padding: 2px 0 0 0;">Connect</span>
+      <a href="tel:+201145607881">+20 114 560 7881</a>
+      <a href="https://www.linkedin.com/in/omar-adel-b19783258/">LinkdIn</a>
+      <a href="https://www.instagram.com/omaararchive/">Instagram</a>
+    </div>
+    <section class="cta" id="contact">
+      <div class="cap">Get in touch</div>
+      <h2>Let’s make something <em>together.</em></h2>
+      <a class="btn" href="mailto:o12khalili@gmail.com">o12khalili@gmail.com <i>→</i></a>
+    </section>
+  </footer>
+
+  <script>
+  const w = [
+    ["https://www.youtube.com/watch?v=uutc-AAX42k&t=1s", "Darb Al-Asater | Mishal // Short Documentary"],
+    ["https://www.youtube.com/watch?v=60TfNs7PvCM&t=39s", "Hakawaty | EP4 - Draven and Darius // Ramadan Show"],
+    ["https://www.youtube.com/watch?v=OWsFE41RCCM", "League of legends // Community update video"],
+    ["https://youtu.be/wNlOSJieJ3E", "Twisted Minds | Rocket League // Ahmad Farewell - Nwpo Announcement!"],
+    ["https://youtu.be/z4q3d5rewpM", "Twisted Minds | Apex Legends // EWC Format"],
+    ["https://www.youtube.com/live/8eSLVQZsSAU?t=10452", "FNC vs. GX | 2025 LEC Spring Playoffs - Lower Round 1 // Livestream Ad"],
+    ["https://www.youtube.com/watch?v=xqQCU63gmZM&t=23s", "Arabian League Week 6 Recap | 3BL Esports // Gameplay Highlights"],
+    ["https://youtu.be/y6MjlXLCmSM", "Red Bull x GL | A Celebration Of A Decade // Showreel"],
+    ["https://youtu.be/SzJIAag0GcI", "Redbull Homeground | Valorant // Final Annoucment"],
+    ["https://youtu.be/ixwP40Atzjg", "Esports Summit | League Of Legends // Final Annoucment"],
+    ["https://www.youtube.com/watch?v=UDQM9IKbiQs&t=1766s", "Casino El Al3ab | Marawan Serry ft. Youssef Osman & Ahmed Kamal - S7 EP1"],
+    ["https://www.youtube.com/watch?v=MKWWD3LKJ-k&t=28s", "Raz3 Elgomhor | Marwan Serry - Omar Khaled - Joe // Podcast"],
+    ["https://www.youtube.com/watch?v=obuQ276H5kw&t=533s", "Stamford Bridge Stadium Tour | Marwan Serry // Vlog"],
+    ["https://www.youtube.com/watch?v=w5LnBOuvnZY&t=85s", "Etgah Al-Marg | Abdo Essam ft. Ahmed Hassan - S1 EP2"]
+  ];
+
+  // Turns "1h2m3s", "1766s" or "10452" into seconds
+  function toSeconds(t) {
+    if (!t) return 0;
+    if (/^\d+$/.test(t)) return +t;
+    const m = t.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);
+    return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
+  }
+
+  function embedUrl(link) {
+    const u = new URL(link);
+    let id;
+    if (u.hostname === "youtu.be") id = u.pathname.slice(1);
+    else if (u.pathname.startsWith("/live/")) id = u.pathname.split("/")[2];
+    else id = u.searchParams.get("v");
+    const start = toSeconds(u.searchParams.get("t"));
+    return "https://www.youtube-nocookie.com/embed/" + id + "?rel=0" + (start ? "&start=" + start : "");
+  }
+
+  const g = document.getElementById("grid");
+  w.forEach(([link, title]) => {
+    const item = document.createElement("div");
+    item.className = "item";
+
+    const f = document.createElement("iframe");
+    f.className = "card";
+    f.src = embedUrl(link);
+    f.title = title;
+    f.loading = "lazy";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+
+    const s = document.createElement("span");
+    s.dir = "auto";
+    s.textContent = title;
+
+    item.append(f, s);
+    g.appendChild(item);
+  });
+</script>
+</body>
+
+</html>
