@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Pinyon+Script&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Serif:ital@1&family=Pinyon+Script&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <style>
     @font-face {
@@ -58,6 +58,7 @@
       --sans: "Open Sauce One", "IBM Plex Sans Arabic", "Helvetica Neue", Arial, sans-serif;
       --subhead: "Instrument Serif", Georgia, "Times New Roman", serif;
       --script: "Pinyon Script", "Snell Roundhand", cursive;
+      --wordmark: "Dela Gothic One", "Open Sauce One", "Arial Black", sans-serif;
       --maxw: 1150px;
       --gutter: clamp(16px, 4vw, 32px)
     }
@@ -218,6 +219,49 @@
       letter-spacing: .01em;
       text-transform: uppercase;
       color: #fff
+    }
+
+    /* ---------- name wordmark ---------- */
+    h1.wordmark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 100%;
+      font-size: inherit;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: none;
+      text-align: left
+    }
+
+    .wm-name {
+      display: block;
+      font-family: var(--wordmark);
+      font-size: clamp(2.4rem, 11vw, 10rem);
+      font-weight: 400;
+      font-synthesis: none;
+      line-height: 1;
+      letter-spacing: -.05em;
+      text-transform: none;
+      white-space: nowrap;
+      color: var(--fg)
+    }
+
+    /* red speech bubble at the end of the name, like a dot */
+    .wm-name {
+      position: relative;
+      padding-right: .36em
+    }
+
+    .wm-name::after {
+      content: "";
+      position: absolute;
+      right: .02em;
+      top: .04em;
+      width: .3em;
+      height: .3em;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='60' cy='40' r='38' fill='%23e0392f'/%3E%3Cpath d='M6 92 L26 52 L50 70 Z' fill='%23e0392f'/%3E%3C/svg%3E") center / contain no-repeat
     }
 
     /* ---------- about (glass window in the hero) ---------- */
@@ -610,6 +654,13 @@
     }
 
     /* ---------- responsive ---------- */
+    @media (max-width:520px) {
+      .links {
+        width: 100%;
+        justify-content: space-between
+      }
+    }
+
     @media (max-width:600px) {
       .tk {
         flex-direction: column
@@ -674,7 +725,7 @@
     <div class="grain"></div>
     <div class="hero-in">
       <div class="hero-title">
-        <h1>Omar Adel</h1>
+        <h1 class="wordmark"><span class="wm-name">Omar Adel</span></h1>
       </div>
     </div>
     <section class="about" id="about">
